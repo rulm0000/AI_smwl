@@ -206,8 +206,11 @@ foreach spec in primary message3 {
 		gen cohen_d = (ade / sd_pooled) * sqrt(lambda)
 		list topic mean se rank ade lb ub p cohen_d
 
-		*Write the numbers as text the way they appear in the table
-		gen mean_text = string(mean, "%4.2f") + " (" + string(se, "%4.2f") + ")"
+		*Write the numbers as text the way they appear in the table.
+		*A very small number is added to the mean first, so that a mean that is
+		*exactly halfway (e.g. 3.115) rounds up to 3.12 as it would by hand.
+		*Without it, the computer can store 3.115 as 3.11499999 and print 3.11.
+		gen mean_text = string(mean + 0.000001, "%4.2f") + " (" + string(se, "%4.2f") + ")"
 		gen ade_text = string(ade, "%4.2f") + " (" + string(lb, "%4.2f") + ", " + string(ub, "%4.2f") + ")"
 		gen p_text = cond(p < 0.001, "<0.001", string(p, "%5.3f"))
 		gen d_text = string(cohen_d, "%4.2f")

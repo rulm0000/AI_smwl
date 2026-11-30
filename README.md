@@ -20,7 +20,7 @@ The comparisons between AI personas and human participants are run on two pooled
 - `setup.do`
   - Centralized path setup; validates `project_root` and the required clean data inputs.
 - `0a_Prepare_AI_Message_Level_Data.do`
-  - Builds the message-level AI persona data from the raw Viewpoints export. The master runs it only if `AI_vs_Human_Data/ai_persona_message_level_clean_data.dta` is missing.
+  - Builds the message-level AI persona data from the raw Viewpoints export (`AI_vs_Human_Data/viewpoints_ALL_Allsets_10-27-25.xlsx`). The master runs it only if `AI_vs_Human_Data/ai_persona_message_level_clean_data.dta` is missing.
 - `0b_Build_Pooled_Samples.do`
   - Builds the primary and sensitivity pooled samples (one row per rating) and checks their size.
 - `1_Human_AI_vs_Priority.do`

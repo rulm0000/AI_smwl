@@ -32,8 +32,11 @@ count
 assert _N == 20
 assert n == 1000
 
-*Write mean (SE) as text the way it appears in the table
-gen mean_text = string(mean, "%4.2f") + " (" + string(se, "%4.2f") + ")"
+*Write mean (SE) as text the way it appears in the table.
+*A very small number is added to the mean first, so that a mean that is
+*exactly halfway (e.g. 3.295) rounds up to 3.30 as it would by hand.
+*Without it, the computer can store 3.295 as 3.29499999 and print 3.29.
+gen mean_text = string(mean + 0.000001, "%4.2f") + " (" + string(se, "%4.2f") + ")"
 
 *Topic names (the table uses "Screen time break" for topic 2)
 label define topiclab 1 "Control" 2 "Screen time break" 3 "Depression and anxiety" 4 "Negative body image" 5 "Addiction" 6 "Sleep disruption" 7 "Mental health harms to young people" 8 "Not been proven safe", replace

@@ -43,6 +43,10 @@ global ai_file "$data_root/ai_persona_clean_data.dta"
 * Needed for the revised (R&R) analyses; 0b_Build_Pooled_Samples.do checks for it.
 global ai_message_file "$data_root/ai_persona_message_level_clean_data.dta"
 
+* Raw Viewpoints export that 0a_Prepare_AI_Message_Level_Data.do builds it from
+* (only needed if the message-level file has to be rebuilt)
+global ai_raw_file "$data_root/viewpoints_ALL_Allsets_10-27-25.xlsx"
+
 * Pooled human + AI analysis files, built by 0b_Build_Pooled_Samples.do
 *   Primary sample:     every rating either sample made
 *   Sensitivity sample: only the messages both samples rated ("Message 3")
