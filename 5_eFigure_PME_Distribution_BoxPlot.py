@@ -8,7 +8,8 @@ which prepares the pooled data. It can also be run on its own:
 
     python 5_eFigure_PME_Distribution_BoxPlot.py <input.csv> <output.png>
 
-The CSV has columns pid, topic (1-8), sample (0 = human, 1 = AI persona), pme.
+The CSV has columns uid, topic (1-8), sample (0 = human, 1 = AI persona), pme,
+with one row per rating (the primary sample).
 Box statistics follow the same Tukey rules as Stata's `graph box`: boxes span
 the 25th-75th percentile, whiskers extend to the most extreme observations
 within 1.5 x IQR of the nearer quartile, and observations beyond are plotted
@@ -24,7 +25,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.patches import Patch
 
-# Topic labels match Table 3 (2_Viewpoints_Tables.do)
+# Topic labels match Table 2 (2b_Topic_Effects_by_Sample.do)
 TOPIC_LABELS = {
     1: "Control",
     2: "Screen time\nbreak warning",

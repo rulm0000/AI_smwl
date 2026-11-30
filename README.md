@@ -6,81 +6,101 @@ The analyses test whether a large language model (LLM) can (1) refine researcher
 
 The full analysis can be processed with `0_Master.do`, which runs the numbered analysis scripts in order.
 
+### Two analysis samples
+
+The comparisons between AI personas and human participants are run on two pooled samples, both built by `0b_Build_Pooled_Samples.do`:
+
+- **Primary analyses**: all ratings made by human participants and AI personas, including messages the other sample did not rate. Human participants: 14 ratings each (the control message, the screen time break warning, and Message 3 and the AI-refined Message 4 for each of the six health topics). AI personas: 20 ratings each (the control message, the screen time break warning, and Messages 1-3 for each of the six health topics). 34,168 ratings.
+- **Sensitivity analyses ("Message 3 only")**: only the 8 messages both samples rated. 16,096 ratings.
+
 ### Repository layout
 
 - `0_Master.do`
-  - Master script; sets `project_root`, runs `setup.do`, then executes the numbered analyses in order.
+  - Master script; sets `project_root`, runs `setup.do`, then executes the numbered analyses in order. Also sets `boot_reps`, the number of bootstrap replicates for eTable 6.
 - `setup.do`
   - Centralized path setup; validates `project_root` and the required clean data inputs.
+- `0a_Prepare_AI_Message_Level_Data.do`
+  - Builds the message-level AI persona data from the raw Viewpoints export. The master runs it only if `AI_vs_Human_Data/ai_persona_message_level_clean_data.dta` is missing.
+- `0b_Build_Pooled_Samples.do`
+  - Builds the primary and sensitivity pooled samples (one row per rating) and checks their size.
 - `1_Human_AI_vs_Priority.do`
-  - Compares AI-refined vs. researcher-generated warnings among human participants. Produces eTable 1. Effect of message source on perceived message effectiveness, n=1,012 human participants.
-- `2_Viewpoints_Tables.do`
-  - Produces Table 2. Sample characteristics, n=1,000 AI personas and n=1,012 human participants; Table 3. Effect of warning topic on perceived message effectiveness by sample, n=1,000 AI personas and n=1,012 human participants; and eTable 2. Effect of warning topic and sample on perceived message effectiveness, n=1,012 human participants and n=1,000 AI personas.
+  - Compares AI-refined vs. researcher-generated warnings among human participants. Produces eTable 4.
+- `2a_Sample_Characteristics.do`
+  - Produces eTable 3. Sample characteristics.
+- `2b_Topic_Effects_by_Sample.do`
+  - Produces Table 2 (effect of warning topic by sample, primary analyses), eTable 8 (the same table, sensitivity analyses), and eTable 5 (mixed model with warning topic x sample interactions, primary and sensitivity analyses).
 - `3_Manuscript_Figure2.do`
   - Produces Figure 2. Human participant ratings of perceived message effectiveness of researcher-generated vs. AI-refined warnings.
 - `4_Cohens_d_Decomposition.do`
-  - Exploratory (non-pre-registered) decomposition of the AI-minus-human difference in Cohen's d for warning-vs-control effects, using Campbell HLM/mixed-effects Cohen's d.
+  - Exploratory (non-pre-registered) decomposition of the AI-minus-human difference in Cohen's d. Not in the current manuscript draft; uses the published (topic-average) AI persona data.
 - `5_eFigure_PME_Distribution_BoxPlot.do` and `5_eFigure_PME_Distribution_BoxPlot.py`
-  - Produces eFigure. Distribution of perceived message effectiveness ratings by warning topic, n=1,012 human participants and n=1,000 AI personas. The `.do` file prepares the pooled data (same subset as Table 3) and calls the Python script, which draws the box-and-whisker plot with matplotlib.
+  - Produces eFigure 2. Distribution of perceived message effectiveness ratings by sample (primary sample, one observation per rating). The `.do` file calls the Python script, which draws the box-and-whisker plot with matplotlib.
+- `6_Agreement_Statistics.do`
+  - Produces eTable 6. Pearson's r, Spearman's rho and the calibration slope between the two samples, with percentile bootstrap 95% CIs. Slow at 2,000 replicates (several hours).
+- `7_AI_Persona_Ratings_All_20_Messages.do`
+  - Produces eTable 7. Mean (SE) AI persona rating of each of the 20 messages.
 - `AI_vs_Human_Mapping.txt`
   - Documents which message version is AI-refined vs. researcher-generated for each topic.
 
-### Output structure
+### Folder tree
 
 ```
 AI_smwl/
 ├── AI_vs_Human_Data/
 │   ├── human_participant_clean_data.dta
-│   └── ai_persona_clean_data.dta
-├── data/
-│   └── 1_clean_data.dta
+│   ├── ai_persona_message_level_clean_data.dta
+│   ├── ai_persona_clean_data.dta
+│   ├── pooled_primary.dta            (built by 0b)
+│   └── pooled_message3.dta           (built by 0b)
 ├── output/
 │   ├── tables/
-│   │   ├── Table_Viewpoints_Sample_Characteristics.xlsx
-│   │   ├── Table3_Warning_Topic_PME_by_Sample.xlsx
-│   │   ├── eTable1_Message_Source_PME.xlsx
-│   │   └── eTable2_Warning_Topic_Sample_PME_Coefficients.xlsx
 │   ├── figures/
 │   │   ├── human_generated_vs_ai_generated/
-│   │   │   └── Figure2_Human_AI_Means_Researcher_vs_AI_Refined.png
 │   │   └── ai_rated_vs_human_rated/
-│   │       └── eFigure_PME_Distribution_Humans_vs_AI_Personas_BoxPlot.png
-│   └── Cohens_d/
+│   ├── Cohens_d/
+│   └── eTable6_Bootstrap_Replicates.dta
 ├── 0_Master.do
 ├── setup.do
+├── 0a_Prepare_AI_Message_Level_Data.do
+├── 0b_Build_Pooled_Samples.do
 ├── 1_Human_AI_vs_Priority.do
-├── 2_Viewpoints_Tables.do
+├── 2a_Sample_Characteristics.do
+├── 2b_Topic_Effects_by_Sample.do
 ├── 3_Manuscript_Figure2.do
 ├── 4_Cohens_d_Decomposition.do
 ├── 5_eFigure_PME_Distribution_BoxPlot.do
 ├── 5_eFigure_PME_Distribution_BoxPlot.py
+├── 6_Agreement_Statistics.do
+├── 7_AI_Persona_Ratings_All_20_Messages.do
 ├── AI_vs_Human_Mapping.txt
 └── README.md
 ```
 
-Only the four tables, Figure 2, and the eFigure above are tracked manuscript/supplement outputs. `.gitignore` keeps any other locally regenerated tables, figures, and the `Cohens_d/` decomposition workbook out of version control.
-
 ### Outputs
 
-The pipeline produces the following tracked outputs. Titles match the paper and supplement:
+Titles match the revised paper and supplement:
 
-- Table 2. Sample characteristics, n=1,000 AI personas and n=1,012 human participants — `output/tables/Table_Viewpoints_Sample_Characteristics.xlsx`
-- Table 3. Effect of warning topic on perceived message effectiveness by sample, n=1,000 AI personas and n=1,012 human participants — `output/tables/Table3_Warning_Topic_PME_by_Sample.xlsx`
-- eTable 1. Effect of message source on perceived message effectiveness, n=1,012 human participants — `output/tables/eTable1_Message_Source_PME.xlsx`
-- eTable 2. Effect of warning topic and sample on perceived message effectiveness, n=1,012 human participants and n=1,000 AI personas — `output/tables/eTable2_Warning_Topic_Sample_PME_Coefficients.xlsx`
-- Figure 2. Human participant ratings of perceived message effectiveness of researcher-generated vs. AI-refined warnings — `output/figures/human_generated_vs_ai_generated/Figure2_Human_AI_Means_Researcher_vs_AI_Refined.png`
-- eFigure. Distribution of perceived message effectiveness ratings by warning topic, n=1,012 human participants and n=1,000 AI personas — `output/figures/ai_rated_vs_human_rated/eFigure_PME_Distribution_Humans_vs_AI_Personas_BoxPlot.png`
+- Table 2. Effect of warning topic on perceived message effectiveness by sample — `output/tables/Table2_Warning_Topic_PME_by_Sample.xlsx`
+- eTable 3. Sample characteristics — `output/tables/eTable3_Sample_Characteristics.xlsx`
+- eTable 4. Effect of message source on perceived message effectiveness — `output/tables/eTable4_Message_Source_PME.xlsx`
+- eTable 5. Effect of warning topic and sample on perceived message effectiveness — `output/tables/eTable5_Warning_Topic_Sample_PME_Coefficients.xlsx`
+- eTable 6. Agreement between human participants and AI personas — `output/tables/eTable6_Agreement_Statistics.xlsx` (bootstrap replicates saved in `output/eTable6_Bootstrap_Replicates.dta`)
+- eTable 7. Mean perceived message effectiveness ratings by message, AI personas — `output/tables/eTable7_AI_Persona_PME_All_20_Messages.xlsx`
+- eTable 8. Effect of warning topic by sample, sensitivity analyses — `output/tables/eTable8_Warning_Topic_PME_by_Sample_Message3_Only.xlsx`
+- Figure 2 — `output/figures/human_generated_vs_ai_generated/Figure2_Human_AI_Means_Researcher_vs_AI_Refined.png`
+- eFigure 2 — `output/figures/ai_rated_vs_human_rated/eFigure2_PME_Distribution_Humans_vs_AI_Personas_BoxPlot.png`
 
 ### Data inputs
 
-This repo expects pre-cleaned `.dta` inputs; there is no raw-data preparation script here. The pipeline reads exactly two data files, both of which must be present before running:
+This repo expects pre-cleaned `.dta` inputs in `AI_vs_Human_Data/`:
 
-| Data | Source | Path (relative to repo root) |
-|------|--------|------------------------------|
-| Human participant clean data | Approved clean analysis input from the social media warning label analyses pipeline | `AI_vs_Human_Data/human_participant_clean_data.dta` |
-| AI persona clean data | Approved clean Viewpoints AI analysis input | `AI_vs_Human_Data/ai_persona_clean_data.dta` |
+| Data | Path (relative to repo root) | Used by |
+|------|------------------------------|---------|
+| Human participant clean data (one row per person x message) | `AI_vs_Human_Data/human_participant_clean_data.dta` | all scripts |
+| AI persona message-level clean data (one row per persona x message; 20 per persona) | `AI_vs_Human_Data/ai_persona_message_level_clean_data.dta` | `0b`, `7` |
+| AI persona clean data (one row per persona x topic; average of the topic's messages) | `AI_vs_Human_Data/ai_persona_clean_data.dta` | `2a`, `4` |
 
-These two files are the only data inputs the analysis scripts load. `setup.do` checks that both are present in `AI_vs_Human_Data/` and exits with a clear error (code `601`) if either is missing.
+`0b_Build_Pooled_Samples.do` writes `pooled_primary.dta` and `pooled_message3.dta` to the same folder; scripts `2b`, `5` and `6` read those.
 
 ### Quick start
 
@@ -102,6 +122,8 @@ Then install the packages for that Python (for example, `python3 -m pip install 
 do 0_Master.do
 ```
 
+The bootstrap for eTable 6 takes several hours at 2,000 replicates. To test that everything runs, first set `global boot_reps 20` in `0_Master.do`, then change it back to 2000 for the final run.
+
 Alternatively, from another working directory, set `project_root` to this folder before running the master file:
 
 ```stata
@@ -111,5 +133,5 @@ do "$project_root/0_Master.do"
 
 ### Notes
 
-- Each script re-runs `setup.do` automatically if the `$output` global isn't already defined, so individual scripts can be run on their own, e.g. `do 3_Manuscript_Figure2.do`.
-- Message version mapping: all AI-refined messages are **Version 4**; researcher-generated priority versions vary by topic (see `AI_vs_Human_Mapping.txt` for details).
+- Each script re-runs `setup.do` automatically if the `$output` global isn't already defined, so individual scripts can be run on their own, e.g. `do 3_Manuscript_Figure2.do`. Scripts `2b`, `5` and `6` need the pooled files from `0b_Build_Pooled_Samples.do`.
+- Message version mapping: all AI-refined messages are **Version 4** ("Message 4" in the paper); the researcher-generated message rated by both samples ("Message 3" in the paper) is a different version number for each topic (see `AI_vs_Human_Mapping.txt` for details).

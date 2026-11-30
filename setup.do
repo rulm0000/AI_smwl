@@ -39,6 +39,16 @@ capture mkdir "$data_root"
 global human_file "$data_root/human_participant_clean_data.dta"
 global ai_file "$data_root/ai_persona_clean_data.dta"
 
+* AI persona data with one row per persona x message (20 ratings per persona).
+* Needed for the revised (R&R) analyses; 0b_Build_Pooled_Samples.do checks for it.
+global ai_message_file "$data_root/ai_persona_message_level_clean_data.dta"
+
+* Pooled human + AI analysis files, built by 0b_Build_Pooled_Samples.do
+*   Primary sample:     every rating either sample made
+*   Sensitivity sample: only the messages both samples rated ("Message 3")
+global pooled_primary "$data_root/pooled_primary.dta"
+global pooled_message3 "$data_root/pooled_message3.dta"
+
 capture confirm file "$human_file"
 if _rc != 0 {
     display as error "Required human participant clean data file not found:"
