@@ -92,13 +92,14 @@ Titles match the revised paper and supplement:
 
 ### Data inputs
 
-This repo expects pre-cleaned `.dta` inputs in `AI_vs_Human_Data/`:
+All data inputs are included in `AI_vs_Human_Data/`:
 
 | Data | Path (relative to repo root) | Used by |
 |------|------------------------------|---------|
 | Human participant clean data (one row per person x message) | `AI_vs_Human_Data/human_participant_clean_data.dta` | all scripts |
 | AI persona message-level clean data (one row per persona x message; 20 per persona) | `AI_vs_Human_Data/ai_persona_message_level_clean_data.dta` | `0b`, `7` |
 | AI persona clean data (one row per persona x topic; average of the topic's messages) | `AI_vs_Human_Data/ai_persona_clean_data.dta` | `2a`, `4` |
+| Raw Viewpoints export for the AI persona experiment (one row per persona; every rating and the refinement-step responses) | `AI_vs_Human_Data/viewpoints_ALL_Allsets_10-27-25.xlsx` | `0a` |
 
 `0b_Build_Pooled_Samples.do` writes `pooled_primary.dta` and `pooled_message3.dta` to the same folder; scripts `2b`, `5` and `6` read those.
 
