@@ -1,7 +1,5 @@
 * 2a_Sample_Characteristics.do
 * Creates supplemental eTable 3 (sample characteristics).
-* This code is unchanged from the published version (formerly the first part
-* of 2_Viewpoints_Tables.do); only the table number and file name changed.
 * The topic-effect tables that used to follow it are now in
 * 2b_Topic_Effects_by_Sample.do.
 

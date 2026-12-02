@@ -1,6 +1,5 @@
 *0b_Build_Pooled_Samples
-*Builds the two pooled analysis files (human participants + AI personas) that
-*the revised (R&R) tables and figures use, so every later file can just "use" them.
+*Builds the two pooled analysis files (human participants + AI personas)
 *
 *PRIMARY sample: all ratings made by either sample, including messages the
 *	other sample did not rate.
