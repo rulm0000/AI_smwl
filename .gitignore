@@ -11,16 +11,24 @@ Thumbs.db
 # Local Cursor metadata and rules
 .cursor/
 
-# Legacy/non-manuscript generated figure outputs kept local only
+# Generated figure outputs kept local only, except the manuscript figures
 output/figures/**/*.png
 output/figures/**/*.csv
 !output/figures/human_generated_vs_ai_generated/Figure2_Human_AI_Means_Researcher_vs_AI_Refined.png
-!output/figures/ai_rated_vs_human_rated/eFigure_PME_Distribution_Humans_vs_AI_Personas_BoxPlot.png
+!output/figures/ai_rated_vs_human_rated/eFigure2_PME_Distribution_Humans_vs_AI_Personas_BoxPlot.png
 
-# Legacy/non-manuscript generated Excel outputs kept local only
+# Generated Excel outputs kept local only, except the manuscript tables
 output/tables/*.xlsx
-!output/tables/Table_Viewpoints_Sample_Characteristics.xlsx
-!output/tables/Table3_Warning_Topic_PME_by_Sample.xlsx
-!output/tables/eTable1_Message_Source_PME.xlsx
-!output/tables/eTable2_Warning_Topic_Sample_PME_Coefficients.xlsx
+!output/tables/Table2_Warning_Topic_PME_by_Sample.xlsx
+!output/tables/eTable3_Sample_Characteristics.xlsx
+!output/tables/eTable4_Message_Source_PME.xlsx
+!output/tables/eTable5_Warning_Topic_Sample_PME_Coefficients.xlsx
+!output/tables/eTable6_Agreement_Statistics.xlsx
+!output/tables/eTable7_AI_Persona_PME_All_20_Messages.xlsx
+!output/tables/eTable8_Warning_Topic_PME_by_Sample_Message3_Only.xlsx
 output/Cohens_d/
+
+# Bootstrap replicates and pooled files are rebuilt by the code
+output/*.dta
+AI_vs_Human_Data/pooled_primary.dta
+AI_vs_Human_Data/pooled_message3.dta
