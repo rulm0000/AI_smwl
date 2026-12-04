@@ -237,12 +237,13 @@ foreach spec in primary message3 {
 	*One row per topic; variables ending in 1 = AI personas, ending in 0 = human participants
 	reshape wide mean_text rank ade_text p_text d_text, i(topic) j(sample)
 
-	*Topic names and manuscript row order
+	*Topic names
 	label define topiclab 1 "Control" 2 "Screen time break warning" 3 "Depression and anxiety" 4 "Negative body image" 5 "Addiction" 6 "Sleep disruption" 7 "Mental health harms to young people" 8 "Not been proven safe", replace
 	label values topic topiclab
 	decode topic, gen(topic_name)
-	recode topic (1=1) (5=2) (2=3) (8=4) (6=5) (4=6) (3=7) (7=8), gen(table_order)
-	sort table_order
+
+	*Row order: human participants' ranking, from rank 8 (lowest mean) to rank 1 (highest mean)
+	gsort -rank0
 	list topic_name mean_text1 rank1 ade_text1 p_text1 d_text1
 	list topic_name mean_text0 rank0 ade_text0 p_text0 d_text0
 
